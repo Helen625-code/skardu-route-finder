@@ -1,0 +1,367 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About &amp; Method — Skardu Route Finder</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="0bdafbd1991a1580===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-navy': '#12304F',
+        'deep-blue': '#1F4E79',
+        'teal-accent': '#2A9D8F',
+        'shortest-path': '#E76F51',
+        'canvas-bg': '#F4F7FA',
+        'primary-95': '#E9F1FF',
+        'primary-90': '#D1E4FF',
+        'secondary-95': '#B4FFF2',
+        'secondary-30': '#005048',
+        'tertiary-95': '#FFEDE9',
+        'tertiary-30': '#83260E',
+        'success-bg': '#DCFCE7',
+        'success-text': '#166534',
+        'light-primary': '#1F4E79',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#D1E4FF',
+        'light-on-primary-container': '#001D35',
+        'light-secondary': '#006A60',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#B4FFF2',
+        'light-on-secondary-container': '#00201C',
+        'light-tertiary': '#A33D23',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFEDE9',
+        'light-on-tertiary-container': '#3C0700',
+        'light-surface': '#F4F7FA',
+        'light-on-surface': '#191C1E',
+        'light-surface-variant': '#EFF1F4',
+        'light-on-surface-variant': '#42474F',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EFF1F4',
+        'light-surface-container': '#E0E3E6',
+        'light-outline': '#72777F',
+        'light-outline-variant': '#DEE3EC',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Poppins:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up {
+      animation: fadeUp 300ms ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-light-surface text-light-on-surface font-body antialiased">
+
+  <!-- 1. Sticky Navbar with Mobile Hamburger (verbatim shell from RouteFinder.html) -->
+  <header class="sticky top-0 z-30 bg-light-surface-container-lowest/95 backdrop-blur-md border-b border-light-outline-variant shadow-sm">
+    <div class="max-w-6xl mx-auto px-gutter-md md:px-gutter-lg h-16 flex items-center justify-between gap-gutter-md">
+      <a href="index.html" class="flex items-center gap-gutter-sm text-deep-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-deep-blue rounded-sm shrink-0">
+        <span class="material-symbols-outlined text-headline-md text-deep-blue" aria-hidden="true">landscape</span>
+        <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-deep-navy whitespace-nowrap">Skardu Route Finder</span>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-gutter-lg">
+        <a href="index.html" class="py-1 border-b-2 border-transparent text-light-on-surface-variant hover:text-deep-blue font-label text-label-lg whitespace-nowrap transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Route Finder</span>
+        </a>
+        <a href="about.html" aria-current="page" class="py-1 border-b-2 border-deep-blue text-deep-blue font-label text-label-lg whitespace-nowrap">
+          <span data-design-text-token="label-lg">About &amp; Method</span>
+        </a>
+      </nav>
+
+      <!-- Mobile Hamburger Button -->
+      <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-md border border-light-outline-variant text-deep-navy hover:bg-light-surface-variant focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-deep-blue cursor-pointer">
+        <span id="mobile-menu-icon" class="material-symbols-outlined text-headline-md" aria-hidden="true">menu</span>
+      </button>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <nav id="mobile-menu" aria-label="Mobile navigation" class="hidden md:hidden border-t border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm flex-col gap-gutter-xs">
+      <a href="index.html" class="block px-gutter-sm py-gutter-sm rounded-sm text-light-on-surface-variant hover:bg-light-surface-variant font-label text-label-lg">
+        <span data-design-text-token="label-lg">Route Finder</span>
+      </a>
+      <a href="about.html" aria-current="page" class="block px-gutter-sm py-gutter-sm rounded-sm bg-primary-95 text-deep-blue font-label text-label-lg">
+        <span data-design-text-token="label-lg">About &amp; Method</span>
+      </a>
+    </nav>
+  </header>
+
+  <main class="flex-1 w-full max-w-6xl mx-auto px-gutter-md md:px-gutter-lg py-gutter-lg md:py-gutter-xl flex flex-col gap-gutter-xl">
+
+    <!-- Page Header -->
+    <section class="flex flex-col gap-gutter-xs animate-fade-up">
+      <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-md" class="font-display text-display-md-mobile md:text-display-md text-deep-navy text-balance">About &amp; Method</h1>
+      <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant text-pretty max-w-prose">How Skardu&#39;s road network is modeled as a weighted graph and solved using Dijkstra&#39;s algorithm and A* search.</p>
+    </section>
+
+    <!-- 1. Section "The Model" Formula Card -->
+    <section aria-label="The Graph Model" class="animate-fade-up">
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest rounded-lg border border-light-outline-variant shadow-sm p-gutter-md md:p-gutter-lg flex flex-col gap-gutter-md">
+        <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-deep-navy">The Model</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Formal discrete structures representation of Skardu landmarks and connecting roads.</p>
+          </div>
+          <span class="self-start sm:self-auto inline-flex items-center px-gutter-md py-gutter-xs rounded-md bg-primary-95 border border-primary-90 text-light-on-primary-container font-mono text-mono-md">
+            <span data-design-text-token="mono-md">G = (V, E, w)</span>
+          </span>
+        </header>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md pt-gutter-xs">
+          <div class="rounded-md bg-light-surface p-gutter-md border border-light-outline-variant flex flex-col gap-gutter-xs">
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-deep-blue">V — Nodes (Places)</span>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">16 key locations across Skardu, from Shangrila Resort and Skardu Airport to Sadpara Lake and Deosai Gate.</p>
+          </div>
+          <div class="rounded-md bg-light-surface p-gutter-md border border-light-outline-variant flex flex-col gap-gutter-xs">
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-deep-blue">E — Edges (Roads)</span>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Undirected road segments directly connecting pairs of neighboring locations.</p>
+          </div>
+          <div class="rounded-md bg-light-surface p-gutter-md border border-light-outline-variant flex flex-col gap-gutter-xs">
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-deep-blue">w — Weights (Distance in km)</span>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Non-negative edge weights representing real road distances in kilometers (km).</p>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- 2. Two Side-by-Side Cards: Dijkstra & A* -->
+    <section aria-label="Shortest path algorithms" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch animate-fade-up">
+      <!-- Dijkstra Card -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest rounded-lg border border-light-outline-variant shadow-sm p-gutter-md md:p-gutter-lg flex flex-col justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-md">
+          <header class="flex flex-col sm:flex-row sm:items-start justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-primary-95 text-deep-blue shrink-0">
+                <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">hub</span>
+              </span>
+              <div class="flex flex-col">
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-deep-navy">Dijkstra&#39;s Algorithm</h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Greedy, non-negative weights</p>
+              </div>
+            </div>
+            <span class="self-start inline-flex items-center px-gutter-sm py-1 rounded-full bg-primary-95 text-light-on-primary-container font-mono text-mono-sm whitespace-nowrap">
+              <span data-design-text-token="mono-sm">O((V + E) log V)</span>
+            </span>
+          </header>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface text-pretty">
+            Dijkstra&#39;s algorithm is a greedy method for graphs with non-negative edge weights. Starting from the origin, it always picks the unvisited place with the smallest total road distance so far and relaxes its neighbors until the destination is reached.
+          </p>
+        </div>
+        <div class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Priority Queue Key</span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-deep-blue">f(n) = g(n)</span>
+        </div>
+      </article>
+
+      <!-- A* Card -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest rounded-lg border border-light-outline-variant shadow-sm p-gutter-md md:p-gutter-lg flex flex-col justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-md">
+          <header class="flex flex-col sm:flex-row sm:items-start justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-secondary-95 text-secondary-30 shrink-0">
+                <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">near_me</span>
+              </span>
+              <div class="flex flex-col">
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-deep-navy">A* Algorithm</h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Haversine straight-line heuristic</p>
+              </div>
+            </div>
+            <span class="self-start inline-flex items-center px-gutter-sm py-1 rounded-full bg-secondary-95 text-secondary-30 font-label text-label-md whitespace-nowrap">
+              <span data-design-text-token="label-md">Admissible</span>
+            </span>
+          </header>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface text-pretty">
+            A* guides the search toward the destination by adding the Haversine straight-line distance from each node to the goal. Because straight-line distance never overestimates real road distance, the heuristic is admissible and finds the exact shortest path while exploring fewer nodes.
+          </p>
+        </div>
+        <div class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Priority Queue Key</span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-secondary-30">f(n) = g(n) + h(n)</span>
+        </div>
+      </article>
+    </section>
+
+    <!-- 3. Section "Our Team": Exactly 5 Member Cards in Order -->
+    <section aria-label="Our Team" class="flex flex-col gap-gutter-md animate-fade-up">
+      <div class="flex flex-col gap-gutter-xs">
+        <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-deep-navy">Our Team</h2>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Discrete Structures project group members at the University of Baltistan, Skardu.</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+        <!-- 1. EMAN ZEHRA HELEN - S25BSAI009 -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest rounded-lg border border-light-outline-variant shadow-sm p-gutter-md md:p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center gap-gutter-md">
+            <span class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-deep-navy text-light-on-primary font-headline text-headline-sm shrink-0" aria-hidden="true">EZ</span>
+            <div class="flex flex-col">
+              <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-deep-navy">EMAN ZEHRA HELEN</h3>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-deep-blue">S25BSAI009</span>
+            </div>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Contribution:</p>
+        </article>
+
+        <!-- 2. MASOOMA IBRAHIM - S25BSAI038 -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest rounded-lg border border-light-outline-variant shadow-sm p-gutter-md md:p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center gap-gutter-md">
+            <span class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-deep-blue text-light-on-primary font-headline text-headline-sm shrink-0" aria-hidden="true">MI</span>
+            <div class="flex flex-col">
+              <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-deep-navy">MASOOMA IBRAHIM</h3>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-deep-blue">S25BSAI038</span>
+            </div>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Contribution:</p>
+        </article>
+
+        <!-- 3. MASOOMA BATOOL - S25BSAI042 -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest rounded-lg border border-light-outline-variant shadow-sm p-gutter-md md:p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center gap-gutter-md">
+            <span class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-light-secondary text-light-on-secondary font-headline text-headline-sm shrink-0" aria-hidden="true">MB</span>
+            <div class="flex flex-col">
+              <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-deep-navy">MASOOMA BATOOL</h3>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-deep-blue">S25BSAI042</span>
+            </div>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Contribution:</p>
+        </article>
+
+        <!-- 4. HUMERA BATOOL - S25BSAI057 -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest rounded-lg border border-light-outline-variant shadow-sm p-gutter-md md:p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center gap-gutter-md">
+            <span class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-deep-navy text-light-on-primary font-headline text-headline-sm shrink-0" aria-hidden="true">HB</span>
+            <div class="flex flex-col">
+              <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-deep-navy">HUMERA BATOOL</h3>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-deep-blue">S25BSAI057</span>
+            </div>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Contribution:</p>
+        </article>
+
+        <!-- 5. UROOJ FATIMA - S25BSAI12 -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest rounded-lg border border-light-outline-variant shadow-sm p-gutter-md md:p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center gap-gutter-md">
+            <span class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-deep-blue text-light-on-primary font-headline text-headline-sm shrink-0" aria-hidden="true">UF</span>
+            <div class="flex flex-col">
+              <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-deep-navy">UROOJ FATIMA</h3>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-deep-blue">S25BSAI12</span>
+            </div>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Contribution:</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. Declaration Box -->
+    <section aria-label="Academic declaration" class="animate-fade-up">
+      <div class="rounded-lg border border-light-outline-variant bg-primary-95/70 p-gutter-md md:p-gutter-lg flex items-start gap-gutter-md">
+        <span class="material-symbols-outlined text-headline-md text-deep-blue shrink-0" aria-hidden="true">verified_user</span>
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-primary-container">Declaration</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-primary-container">
+            AI tools were used for learning and code assistance; all team members can explain the code.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 5. Shared Footer (verbatim shell from RouteFinder.html) -->
+  <footer class="bg-light-surface-container-lowest border-t border-light-outline-variant mt-gutter-lg">
+    <div class="max-w-6xl mx-auto px-gutter-md md:px-gutter-lg py-gutter-lg flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-sm">
+      <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+        Course: Discrete Structures · Instructor: Dostdar Ali · Visiting Lecturer, Department of Mathematics
+      </p>
+      <p data-design-text-token="label-md" class="font-label text-label-md text-deep-blue">
+        University of Baltistan, Skardu
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    /**
+     * Toggles the mobile navigation drawer open/closed and updates ARIA state.
+     */
+    function toggleMobileMenu() {
+      const menu = document.getElementById("mobile-menu");
+      const icon = document.getElementById("mobile-menu-icon");
+      const btn = document.getElementById("mobile-menu-btn");
+      const isHidden = menu.classList.contains("hidden");
+      menu.classList.toggle("hidden");
+      menu.classList.toggle("flex");
+      btn.setAttribute("aria-expanded", String(isHidden));
+      icon.textContent = isHidden ? "close" : "menu";
+    }
+
+    document.getElementById("mobile-menu-btn").addEventListener("click", toggleMobileMenu);
+  </script>
+
+
+
+</body></html>
