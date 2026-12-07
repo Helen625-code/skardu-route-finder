@@ -1,0 +1,12 @@
+route,algorithm,distance_km,nodes_explored,avg_time_ms,path
+University of Baltistan -> Sadpara Lake,Dijkstra,17.3,9,0.08923,University of Baltistan -> Skardu Bus Stand -> Skardu Bazaar -> Satpara Dam -> Sadpara Lake
+University of Baltistan -> Sadpara Lake,A*,17.3,6,0.12596,University of Baltistan -> Skardu Bus Stand -> Skardu Bazaar -> Satpara Dam -> Sadpara Lake
+University of Baltistan -> Sadpara Lake,NetworkX,17.3,-,0.04641,University of Baltistan -> Skardu Bus Stand -> Skardu Bazaar -> Satpara Dam -> Sadpara Lake
+Skardu Airport -> Shigar Town,Dijkstra,27.8,15,0.02974,Skardu Airport -> Cold Desert -> Shigar Town
+Skardu Airport -> Shigar Town,A*,27.8,5,0.03769,Skardu Airport -> Cold Desert -> Shigar Town
+Skardu Airport -> Shigar Town,NetworkX,27.8,-,0.08513,Skardu Airport -> Cold Desert -> Shigar Town
+Kachura Valley -> Mantokha Waterfall,Dijkstra,53.9,16,0.04762,Kachura Valley -> Shangrila Resort -> Skardu Airport -> DHQ Hospital -> Skardu Bazaar -> Buddha Rock -> Mantokha Waterfall
+Kachura Valley -> Mantokha Waterfall,A*,53.9,12,0.10022,Kachura Valley -> Shangrila Resort -> Skardu Airport -> DHQ Hospital -> Skardu Bazaar -> Buddha Rock -> Mantokha Waterfall
+Kachura Valley -> Mantokha Waterfall,NetworkX,53.9,-,0.08037,Kachura Valley -> Shangrila Resort -> Skardu Airport -> DHQ Hospital -> Skardu Bazaar -> Buddha Rock -> Mantokha Waterfall
+ALL PAIRS AVERAGE (240 pairs),Dijkstra,-,9.00,-,-
+ALL PAIRS AVERAGE (240 pairs),A*,-,4.80,-,-
