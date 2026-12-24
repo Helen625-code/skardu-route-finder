@@ -334,6 +334,11 @@ def save_path_plot(nx_graph, location_map, sample_path, total_distance, output_p
 
     plt.tight_layout()
     plt.savefig(output_png_path, dpi=300, bbox_inches="tight", facecolor=fig.get_facecolor())
+    svg_path = output_png_path.with_suffix(".svg")
+    previous_fonttype = plt.rcParams.get("svg.fonttype", "path")
+    plt.rcParams["svg.fonttype"] = "none"
+    plt.savefig(svg_path, format="svg", bbox_inches="tight", facecolor=fig.get_facecolor())
+    plt.rcParams["svg.fonttype"] = previous_fonttype
     plt.close(fig)
 
 
