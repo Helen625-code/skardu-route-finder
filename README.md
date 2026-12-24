@@ -10,11 +10,11 @@
 [![JavaScript](https://img.shields.io/badge/JavaScript-Vanilla%20ES6-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
 [![License: MIT](https://img.shields.io/badge/License-MIT-2A9D8F?style=for-the-badge)](LICENSE)
 [![Graph Theory](https://img.shields.io/badge/Topic-Graph%20Theory-1F4E79?style=for-the-badge)](#-the-math)
-[![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Live%20Demo-E76F51?style=for-the-badge&logo=github)](https://Helen625-code.github.io/skardu-route-finder/)
+[![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Live%20Demo-E76F51?style=for-the-badge&logo=github)](https://helen625-code.github.io/skardu-route-finder/)
 
 <br />
 
-<a href="https://Helen625-code.github.io/skardu-route-finder/">
+<a href="https://helen625-code.github.io/skardu-route-finder/">
   <img src="https://img.shields.io/badge/🚀_Live_Demo-Open_Skardu_Route_Finder-E76F51?style=for-the-badge" alt="Live Demo" />
 </a>
 
@@ -68,23 +68,25 @@ The project has two matching parts:
 
 Open the hosted web app on GitHub Pages:
 
-👉 **[https://Helen625-code.github.io/skardu-route-finder/](https://Helen625-code.github.io/skardu-route-finder/)**
+👉 **[https://helen625-code.github.io/skardu-route-finder/](https://helen625-code.github.io/skardu-route-finder/)**
+
+*(Enable **Settings → Pages → Branch: `main` / `/ (root)` → Save** to publish.)*
 
 ---
 
 ## 📸 Screenshots
 
-### Route Finder & Interactive SVG Graph
-![Home page showing route result from University of Baltistan to Sadpara Lake](docs/home-route-result.png)
+### Python Matplotlib Graph Plot (`results/path_plot.svg`)
+![NetworkX and Matplotlib visualization highlighting University of Baltistan to Sadpara Lake](results/path_plot.svg)
 
-### Algorithm Comparison Table
-![Comparison table showing Dijkstra vs A* distance, nodes explored, and runtime](docs/comparison-table.png)
+### Website Screenshots (Local `docs/` — Upload PNGs via GitHub Web UI)
+> **Note:** Real screenshots were captured locally in `docs/` (`home-route-result.png`, `comparison-table.png`, `about-page.png`), but could not be pushed via the text-only GitHub MCP tool. Upload `docs/` on GitHub.com and replace these placeholders with `![...](docs/...)`:
 
-### About & Method Page
-![About & Method page explaining the graph model, algorithms, team, and declaration](docs/about-page.png)
-
-### Python Matplotlib Graph Plot (`results/path_plot.png`)
-![NetworkX and Matplotlib visualization highlighting University of Baltistan to Sadpara Lake](results/path_plot.png)
+| View | Local File | Description |
+| :--- | :--- | :--- |
+| **Route Finder & SVG Graph** | `docs/home-route-result.png` | Hero banner, From/To selector, Optimal Route card (`17.3 km`, `4 stops`), and interactive SVG graph with orange shortest path |
+| **Algorithm Comparison Table** | `docs/comparison-table.png` | Side-by-side Dijkstra (`9` nodes) vs A\* (`6` nodes, `Fewest Nodes` badge) metrics |
+| **About & Method Page** | `docs/about-page.png` | Formal graph model $G=(V,E,w)$, Dijkstra & A\* cards, 5 team member cards, and declaration |
 
 ---
 
@@ -129,15 +131,15 @@ All values below come directly from running `python src/compare.py` (`results/co
 
 | Route | Algorithm | Distance (km) | Nodes Explored | Avg Time (ms) | Shortest Path |
 | :--- | :--- | :---: | :---: | :---: | :--- |
-| University of Baltistan → Sadpara Lake | Dijkstra | 17.3 | 9 | 0.08923 | UoB → Skardu Bus Stand → Skardu Bazaar → Satpara Dam → Sadpara Lake |
-| University of Baltistan → Sadpara Lake | **A\*** | **17.3** | **6** | 0.12596 | UoB → Skardu Bus Stand → Skardu Bazaar → Satpara Dam → Sadpara Lake |
-| University of Baltistan → Sadpara Lake | NetworkX | 17.3 | - | 0.04641 | UoB → Skardu Bus Stand → Skardu Bazaar → Satpara Dam → Sadpara Lake |
-| Skardu Airport → Shigar Town | Dijkstra | 27.8 | 15 | 0.02974 | Skardu Airport → Cold Desert → Shigar Town |
-| Skardu Airport → Shigar Town | **A\*** | **27.8** | **5** | 0.03769 | Skardu Airport → Cold Desert → Shigar Town |
-| Skardu Airport → Shigar Town | NetworkX | 27.8 | - | 0.08513 | Skardu Airport → Cold Desert → Shigar Town |
-| Kachura Valley → Mantokha Waterfall | Dijkstra | 53.9 | 16 | 0.04762 | Kachura → Shangrila → Airport → DHQ Hospital → Skardu Bazaar → Buddha Rock → Mantokha |
-| Kachura Valley → Mantokha Waterfall | **A\*** | **53.9** | **12** | 0.10022 | Kachura → Shangrila → Airport → DHQ Hospital → Skardu Bazaar → Buddha Rock → Mantokha |
-| Kachura Valley → Mantokha Waterfall | NetworkX | 53.9 | - | 0.08037 | Kachura → Shangrila → Airport → DHQ Hospital → Skardu Bazaar → Buddha Rock → Mantokha |
+| University of Baltistan → Sadpara Lake | Dijkstra | 17.3 | 9 | 0.00818 | UoB → Skardu Bus Stand → Skardu Bazaar → Satpara Dam → Sadpara Lake |
+| University of Baltistan → Sadpara Lake | **A\*** | **17.3** | **6** | 0.02082 | UoB → Skardu Bus Stand → Skardu Bazaar → Satpara Dam → Sadpara Lake |
+| University of Baltistan → Sadpara Lake | NetworkX | 17.3 | - | 0.01744 | UoB → Skardu Bus Stand → Skardu Bazaar → Satpara Dam → Sadpara Lake |
+| Skardu Airport → Shigar Town | Dijkstra | 27.8 | 15 | 0.01436 | Skardu Airport → Cold Desert → Shigar Town |
+| Skardu Airport → Shigar Town | **A\*** | **27.8** | **5** | 0.01930 | Skardu Airport → Cold Desert → Shigar Town |
+| Skardu Airport → Shigar Town | NetworkX | 27.8 | - | 0.02196 | Skardu Airport → Cold Desert → Shigar Town |
+| Kachura Valley → Mantokha Waterfall | Dijkstra | 53.9 | 16 | 0.01163 | Kachura → Shangrila → Airport → DHQ Hospital → Skardu Bazaar → Buddha Rock → Mantokha |
+| Kachura Valley → Mantokha Waterfall | **A\*** | **53.9** | **12** | 0.03458 | Kachura → Shangrila → Airport → DHQ Hospital → Skardu Bazaar → Buddha Rock → Mantokha |
+| Kachura Valley → Mantokha Waterfall | NetworkX | 53.9 | - | 0.02119 | Kachura → Shangrila → Airport → DHQ Hospital → Skardu Bazaar → Buddha Rock → Mantokha |
 
 > **Why is A\* slightly slower in raw milliseconds on 16 nodes despite exploring fewer nodes?**  
 > On a very small 16-node graph, computing trigonometric Haversine calls in Python (`math.sin`, `math.cos`, `math.asin`) adds a tiny constant per-edge overhead compared to plain addition in Dijkstra. On larger road networks (hundreds or thousands of intersections), cutting node explorations by ~47%+ makes A\* faster in both node count and wall-clock time.
@@ -188,7 +190,8 @@ skardu-route-finder/
 │   └── compare.py          # Validation, 1000-run benchmarks, CSV & Matplotlib plot
 ├── results/
 │   ├── comparison.csv      # Benchmark metrics and all-pairs summary
-│   └── path_plot.png       # High-resolution NetworkX/Matplotlib shortest-path plot
+│   ├── path_plot.png       # High-resolution NetworkX/Matplotlib shortest-path plot (local)
+│   └── path_plot.svg       # Vector NetworkX/Matplotlib shortest-path plot
 ├── docs/
 │   ├── home-route-result.png
 │   ├── comparison-table.png
